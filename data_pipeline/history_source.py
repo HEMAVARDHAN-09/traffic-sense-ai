@@ -54,6 +54,14 @@ def daily(day, roads=None, size=5000):
         where += " AND link_id IN (" + ",".join(f"'{x}'" for x in roads) + ")"
     count = request({"$select": "count(*) as n", "$where": where})
     expected = int(count[0]["n"])
+    if expected == 0 and roads is not None:
+        # Confirm independently against all roads. Never turn HTTP failures into gaps.
+        day_filter = f"data_as_of >= '{day}T00:00:00' AND data_as_of < '{end}T00:00:00'"
+        check = request({"$select": "count(*) as city_rows", "$where": day_filter})
+        if len(check) == 1 and str(check[0].get("city_rows")) == "0":
+            print(f"{day}: confirmed citywide gap. Recording zero observations.", flush=True)
+            return []
+        raise ValueError(f"{day}: no selected roads but citywide gap unconfirmed")
     if not 0 < expected <= 100000:
         raise ValueError(f"{day}: unexpected daily count {expected}. Inspect source before resuming.")
     rows = []

@@ -110,6 +110,8 @@ def run(mode, verify=False, root=ROOT):
         path = folder / f"{day}.parquet"
         info = state["files"].get(path.name)
         cached = info and path.exists() and digest(path) == info["sha256"]
+        if cached and info.get("rows") == 0 and not verify:
+            cached = False  # Recheck possible backfills on online runs.
         if not cached:
             if verify:
                 raise ValueError(f"Missing or changed: {path.name}")
@@ -122,9 +124,16 @@ def run(mode, verify=False, root=ROOT):
                 raise ValueError("Parquet round-trip mismatch")
             temp.replace(path)
             state["files"][path.name] = dict(stats, sha256=digest(path))
+            if not rows:
+                state["files"][path.name]["gap"] = "confirmed_citywide_zero"
             save(manifest, state)
         else:
-            stats = summarize(pq.read_table(path).to_pylist(), day, roads)
+            table = pq.read_table(path)
+            if not table.schema.equals(SCHEMA):
+                raise ValueError(f"Unexpected schema: {path.name}")
+            if not table.num_rows and info.get("gap") != "confirmed_citywide_zero":
+                raise ValueError(f"Unconfirmed empty file: {path.name}")
+            stats = summarize(table.to_pylist(), day, roads)
             if any(stats[k] != info[k] for k in stats):
                 raise ValueError(f"Manifest mismatch: {path.name}")
         complete = int((i+1)*20/days)
@@ -133,7 +142,8 @@ def run(mode, verify=False, root=ROOT):
     files = list(state["files"].values())
     coverage = {r: round(100*sum(f["usable_slots"][r] for f in files)/(days*288), 2)
                 for r in roads}
-    summary = dict(mode=mode, days=days, roads=len(roads), rows=sum(f["rows"] for f in files),
+    gaps = sorted(Path(k).stem for k, v in state["files"].items() if v["rows"] == 0)
+    summary = dict(days_with_data=days-len(gaps), source_gap_dates=gaps, mode=mode, days=days, roads=len(roads), rows=sum(f["rows"] for f in files),
                    repeated_road_times=sum(f["repeated_keys"] for f in files),
                    nominal_usable_slot_percent=coverage,
                    parquet_bytes=sum((folder / k).stat().st_size for k in state["files"]))

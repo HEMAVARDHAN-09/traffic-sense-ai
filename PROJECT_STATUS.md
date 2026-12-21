@@ -14,7 +14,7 @@
 - [x] Module 0 - Architecture and planning
 - [x] Module 1 - Environment and Git setup
 - [x] Module 2 - Initial traffic data source assessment
-- [ ] Module 3 - Historical data collection
+- [x] Module 3 - Historical data collection
 - [ ] Module 4 - Data preprocessing and analysis
 - [ ] Module 5 - Machine learning baselines
 - [ ] Module 6 - Deep learning models
@@ -49,7 +49,7 @@
 - [x] Dependency installation
 - [x] API client implementation
 - [x] Data validation implementation
-- [x] Eight automated tests passed
+- [x] Initial automated tests passed
 - [x] Real traffic sample downloaded
 - [x] Data quality report generated
 - [x] Historical record count verified
@@ -60,38 +60,77 @@
 - [x] Alternative live feed tested
 - [x] GitHub source code commit
 
-## Dataset Configuration
+## Module 3 Checklist
+
+- [x] PyArrow installation
+- [x] Historical downloader implementation
+- [x] Automatic road selection
+- [x] API pagination
+- [x] Automatic retry handling
+- [x] Interrupted download recovery
+- [x] Parquet compression
+- [x] SHA-256 integrity verification
+- [x] Pilot dataset download
+- [x] Pilot dataset verification
+- [x] Missing source date detection
+- [x] Missing source date handling
+- [x] Full historical dataset download
+- [x] Dataset coverage analysis
+- [x] Raw dataset Git exclusion
+- [x] Full dataset integrity verification
+- [x] Automated regression testing
+
+## Historical Dataset Summary
 
 - Source: NYC DOT Traffic Speeds
 - Dataset ID: i4gi-tjb9
-- Historical records reported: 114704462
-- Initial sample size: 1000
-- Initial candidate observations: 424
-- Initial candidate roads: 53
-- Training period candidate: August to November 2026
-- Target road segments: 50
+- Start date: 2026-08-01
+- End date: 2026-11-30
+- Total observations: 1548732
+- Selected road segments: 45
+- Total calendar days: 122
+- Days containing observations: 121
+- Missing source dates: 2026-10-12
+- Repeated road timestamps: 0
+- Parquet files: 122
+- Dataset size: 22469000 bytes
 - Nominal sampling interval: 5 minutes
-- Input sequence length: 12
-- Forecast horizons: 15, 30 and 60 minutes
 - Storage format: Parquet
+- Compression: Zstandard
+
+## Dataset Quality
+
+- Roads with at least 90% usable coverage: 38
+- Roads with less than 90% usable coverage: 7
+- Lowest usable coverage: 55.98%
+- Highest usable coverage: 97.70%
+- Road eligibility for modeling: Pending preprocessing
+
+## Planned Model Configuration
+
+- Input history: 60 minutes
+- Sequence length: 12 observations
+- Forecast horizons: 15, 30 and 60 minutes
+- Prediction target: Traffic speed
+- Models: LSTM, GRU and TCN
+- Baselines: Persistence, Historical Average and Random Forest
 
 ## Outstanding Data Verification
 
 - [ ] Confirm speed units across multiple roads
 - [ ] Confirm source timestamp timezone
-- [ ] Verify valid observation coverage
+- [ ] Investigate missing observations
 - [ ] Establish reliable live traffic access
-- [ ] Verify compatibility of live and historical data
+- [ ] Verify historical and live data compatibility
 
 ## Known Limitations
 
-- Latest observed data was dated 11 December 2026
-  during verification on 21 December 2026.
-- Alternative traffic feed was inaccessible.
+- Historical traffic data contains missing observations.
+- October 12, 2026 contains no source observations.
+- Some roads have insufficient usable coverage.
 - Raw speed is provisionally interpreted as mph.
 - Source timezone is provisionally interpreted
   as America/New_York.
-- Historical timestamps contain suspicious values.
 - Live traffic availability remains unverified.
 
 ## Model Status
@@ -100,8 +139,8 @@ Not trained.
 
 ## Dataset Status
 
-Initial sample collected and analyzed.
-Full historical dataset collection pending.
+Historical dataset collection completed.
+Data preprocessing pending.
 
 ## Deployment Status
 
@@ -109,4 +148,4 @@ Not deployed.
 
 ## Current Development Stage
 
-Module 3 - Historical data collection pending approval.
+Module 4 - Data preprocessing and analysis pending approval.
