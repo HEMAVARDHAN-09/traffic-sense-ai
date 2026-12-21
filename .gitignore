@@ -1,0 +1,57 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Datasets
+data/raw/
+data/interim/
+data/processed/
+
+# ML models
+artifacts/models/
+artifacts/scalers/
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
