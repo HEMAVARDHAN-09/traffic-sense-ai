@@ -4,11 +4,10 @@ Updated 22 December 2026
 
 ## Current status
 
-Module 6 training and validation are complete. The LSTM achieved the lowest average validation MAE of 3.4220. The random forest had the lowest RMSE at all three horizons. Final model selection remains open.
+Module 7 evaluation is complete. The frozen ensemble achieved the lowest test MAE at all three horizons. All 183,841 expected windows were evaluated across 35 of 36 modeled roads.
 
-- **Next step** — Confirm the local regression tests and push Module 6 to GitHub.
-- **Next module** — Module 7, model evaluation and optimization, awaits approval.
-- **Test set** — 183,841 windows reserved for final evaluation.
+- **Next step** — Identify the road without test coverage and publish Module 7 code and reports.
+- **Next module** — Module 8, PostgreSQL database integration, awaits approval.
 - **Deployment** — The repository is public. The application has not been deployed.
 - **Live data** — Reliable access to current traffic observations remains unverified.
 
@@ -34,7 +33,7 @@ Module 6 training and validation are complete. The LSTM achieved the lowest aver
 - [x] Module 4 - Data preprocessing and analysis
 - [x] Module 5 - Machine learning baselines
 - [x] Module 6 - Deep learning models
-- [ ] Module 7 - Model evaluation and optimization
+- [x] Module 7 - Model evaluation and optimization
 - [ ] Module 8 - PostgreSQL database
 - [ ] Module 9 - FastAPI backend
 - [ ] Module 10 - Real-time prediction pipeline
@@ -136,7 +135,7 @@ The sample contained 1,000 observations. Of these, 424 passed the initial candid
 |---|---|---|---:|
 | Training | 2026-08-01 00:05 | 2026-10-25 00:00 | 814,458 |
 | Validation | 2026-10-25 00:05 | 2026-11-12 00:00 | 171,484 |
-| Reserved test | 2026-11-12 00:05 | 2026-12-01 00:00 | 183,841 |
+| Held-out test | 2026-11-12 00:05 | 2026-12-01 00:00 | 183,841 |
 
 ### Forecast configuration
 
@@ -166,8 +165,8 @@ The random forest used 144,000 sampled training windows across 36 roads. Its 36 
 - [x] Save three best-model files and three recovery checkpoints
 - [x] Restore all three checkpoints and reproduce the validation MAEs
 - [x] Generate learning curves, training history and road-level reports
-- [ ] Confirm the final local regression test results
-- [ ] Confirm the Module 6 Git commit and push
+- [x] Pass 35 local regression tests for Module 6
+- [x] Push Module 6 to GitHub (26b0414)
 
 ### Training configuration
 
@@ -226,7 +225,7 @@ All six models used the same 171,484 validation windows. Average MAE gives equal
 
 ### Interpretation
 
-LSTM reduced average validation MAE by about 0.67% relative to random forest. Random forest achieved lower RMSE and higher R² at all horizons. TCN was the fastest neural model in the local batch benchmark. These tradeoffs warrant further evaluation before production selection.
+LSTM reduced average validation MAE by about 0.67% relative to random forest. Random forest achieved lower RMSE and higher R² at all horizons. TCN was the fastest neural model in the local batch benchmark. Module 7 evaluates combining models.
 
 ### Local output locations
 
@@ -246,14 +245,54 @@ LSTM reduced average validation MAE by about 0.67% relative to random forest. Ra
 - [ ] Verify that live features and historical training inputs are compatible.
 - [ ] Define and validate how forecast speeds translate into congestion levels.
 
-## Module 7 — Pending evaluation and optimization
+## Module 7 — Model evaluation and optimization
 
-- [ ] Review learning curves and road-level errors.
-- [ ] Compare candidate settings using training and validation data only.
-- [ ] Review larger errors as well as average error at each horizon.
-- [ ] Freeze the model choice, preprocessing and evaluation criteria before test scoring.
-- [ ] Evaluate the frozen configuration on the 183,841 held-out test windows.
-- [ ] Document final results and export the selected model.
+- [x] Pass 41 local tests and the dependency check
+- [x] Compare 35 weight combinations on 171,484 validation windows across 36 roads
+- [x] Compare sampled training and validation MAE for each neural model
+- [x] Export and freeze the validation winner before test scoring
+- [x] Verify matching dataset metadata and model manifest fingerprints
+- [x] Evaluate all 183,841 test windows and generate road-level reports and plots
+- [ ] Identify the road without eligible test windows and investigate coverage
+
+### Frozen ensemble
+
+Random forest, LSTM, GRU and TCN each contribute 25%. The 19.165 MiB export includes 36 road-specific forest bundles, three neural networks and one manifest. Average MAE rose from 3.3357 on validation to 3.7623 on test, a gap of 0.4265 raw speed units. The road mix and time period differ, so the gap alone cannot establish overfitting.
+
+### Held-out results
+
+| Model | Mean test MAE |
+|---|---:|
+| Frozen ensemble | 3.7623 |
+| TCN | 3.7854 |
+| LSTM | 3.8018 |
+| GRU | 3.8514 |
+| Random forest | 4.0279 |
+| Persistence | 4.1458 |
+| Historical average | 6.2608 |
+
+| Horizon | MAE | RMSE | WAPE | R² | Mean road-level proxy agreement |
+|---|---:|---:|---:|---:|---:|
+| 15 min | 2.9907 | 5.0460 | 7.33% | 0.9196 | 86.84% |
+| 30 min | 3.7119 | 6.1855 | 9.10% | 0.8793 | 83.24% |
+| 60 min | 4.5842 | 7.5539 | 11.24% | 0.8204 | 79.20% |
+
+The ensemble reduced test MAE by 9.25% relative to persistence and 0.61% relative to TCN, the strongest individual model. These are descriptive comparisons on this split.
+
+### Limits and follow-up
+
+- Only 35 roads contributed test windows. One modeled road has no held-out performance estimate.
+- At 60 minutes, road 4616229 had MAE 10.8049. Road 4616319 had MAE 8.5826 and R² of -0.0033. Review these roads before relying on longer forecasts.
+- Speed bands use each road's 85th percentile observed training speed as a reference. Slow is below 50%, reduced is 50% to below 80%, and normal is at least 80% of that reference. Agreement compares predicted and observed speed bands averaged equally across roads. Independent congestion labels remain unverified.
+- Retain the frozen result for reporting. Use a fresh evaluation period for future tuning.
+
+### Reproducibility
+
+- Local export — artifacts/models/module7/full/
+- Validation reports — reports/evaluation/module7/full/validation/
+- Test reports — reports/evaluation/module7/full/test/
+- Model manifest SHA-256 — 824c1be15ee830a96c939ffe324bf31aa3a1681ddbb39c8dbf36525f377eb66b
+- Dataset metadata SHA-256 — 6809179ba80b72b04ce0748bb4c6ce0d56737181b7bd96f299a12df150c6244f
 
 ## Deployment status
 

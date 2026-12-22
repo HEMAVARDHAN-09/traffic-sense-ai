@@ -63,3 +63,6 @@ reports/evaluation/module6/pilot/
 
 # Neural network models and checkpoints
 artifacts/models/module6/
+# Module 7 generated files
+reports/evaluation/module7/pilot/
+artifacts/models/module7/
