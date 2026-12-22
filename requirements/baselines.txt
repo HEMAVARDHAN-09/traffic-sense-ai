@@ -1,0 +1,2 @@
+-r preprocessing.txt
+scikit-learn==1.8.0
