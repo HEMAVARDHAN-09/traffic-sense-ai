@@ -16,7 +16,7 @@
 - [x] Module 2 - Initial traffic data source assessment
 - [x] Module 3 - Historical data collection
 - [x] Module 4 - Data preprocessing and analysis
-- [ ] Module 5 - Machine learning baselines
+- [x] Module 5 - Machine learning baselines
 - [ ] Module 6 - Deep learning models
 - [ ] Module 7 - Model evaluation and optimization
 - [ ] Module 8 - PostgreSQL database
@@ -135,7 +135,7 @@
 
 ## Model Status
 
-Not trained.
+Machine learning baselines trained. Deep learning pending.
 
 ## Dataset Status
 
@@ -148,7 +148,7 @@ Not deployed.
 
 ## Current Development Stage
 
-Module 5 - Machine learning baselines pending approval.
+Module 6 - Deep learning models pending approval.
 
 ## Module 4 Checklist
 
@@ -196,6 +196,71 @@ Module 5 - Machine learning baselines pending approval.
 ## Model Development Status
 
 Dataset preprocessing completed.
-Baseline model training pending.
+Baseline model training and validation completed.
 Deep learning model training pending.
 Final model evaluation pending.
+
+
+## Module 5 Checklist
+
+- [x] Scikit-learn installation
+- [x] Persistence baseline implementation
+- [x] Historical Average implementation
+- [x] Random Forest implementation
+- [x] Pilot model training
+- [x] Full baseline training
+- [x] Multi-horizon validation
+- [x] MAE evaluation
+- [x] RMSE evaluation
+- [x] WAPE evaluation
+- [x] R2 evaluation
+- [x] Model serialization
+- [x] Batch inference timing
+- [x] Model comparison report generation
+
+## Module 5 Training Summary
+
+- Available training sequences: 814458
+- Random Forest sampled sequences: 144000
+- Validation sequences: 171484
+- Reserved test sequences: 183841
+- Road segments: 36
+- Saved model bundles: 36
+- Model storage: 19.09 MiB
+- Scikit-learn version: 1.8.0
+- Evaluation split: Validation
+- Speed measurement: Raw speed units
+
+## Baseline Model Comparison
+
+| Model | Average MAE |
+|-------|-------------|
+| Historical Average | 4.9448 |
+| Persistence | 4.0622 |
+| Random Forest | 3.4452 |
+
+## Random Forest Validation Results
+
+| Horizon | MAE | RMSE | WAPE | R2 |
+|---------|-----|------|------|----|
+| 15 minutes | 2.7857 | 4.7620 | 6.73% | 0.9287 |
+| 30 minutes | 3.4339 | 5.7922 | 8.29% | 0.8946 |
+| 60 minutes | 4.1161 | 6.7597 | 9.95% | 0.8567 |
+
+## Current Best Baseline
+
+Random Forest achieved the lowest validation MAE across
+all three forecasting horizons.
+
+- MAE reduction against Persistence: 15.19%
+- MAE reduction against Historical Average: 30.33%
+
+## Remaining Evaluation
+
+- [ ] LSTM training
+- [ ] GRU training
+- [ ] TCN training
+- [ ] Deep learning model comparison
+- [ ] Final held-out test evaluation
+- [ ] Production model selection
+

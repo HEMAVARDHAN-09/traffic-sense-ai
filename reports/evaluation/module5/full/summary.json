@@ -1,0 +1,23 @@
+{
+  "mode": "full",
+  "split": "validation",
+  "speed_unit": "raw speed",
+  "roads": 36,
+  "roads_without_validation": [],
+  "train_windows": 814458,
+  "forest_sampled": 144000,
+  "validation_windows": 171484,
+  "average_mae": {
+    "Historical average": 4.944818821228274,
+    "Persistence": 4.062223531174197,
+    "Random forest": 3.4452113577841956
+  },
+  "batch_microseconds_per_window": {
+    "Persistence": 0.024495579757845106,
+    "Historical average": 0.05107590212258418,
+    "Random forest": 4.0582369200557835
+  },
+  "model_bytes": 20019641,
+  "sklearn": "1.8.0",
+  "ready_sha256": "6809179ba80b72b04ce0748bb4c6ce0d56737181b7bd96f299a12df150c6244f"
+}
