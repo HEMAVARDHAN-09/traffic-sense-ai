@@ -57,3 +57,9 @@ desktop.ini
 .DS_Store
 # Automatically generated data quality reports
 reports/data_quality/*.json
+# Pilot evaluation outputs
+reports/evaluation/module5/pilot/
+reports/evaluation/module6/pilot/
+
+# Neural network models and checkpoints
+artifacts/models/module6/

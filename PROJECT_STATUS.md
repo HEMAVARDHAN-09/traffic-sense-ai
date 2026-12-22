@@ -1,15 +1,31 @@
-﻿# TrafficSense AI - Development Progress
+# TrafficSense AI — Development Progress
 
-## Project Information
+Updated 22 December 2026
 
-- Project: TrafficSense AI
-- Language: Python 3.11
-- Development environment: VS Code
-- Operating system: Windows
-- Development budget: INR 0
-- Deployment budget: INR 0
+## Current status
 
-## Module Progress
+Module 6 training and validation are complete. The LSTM achieved the lowest average validation MAE of 3.4220. The random forest had the lowest RMSE at all three horizons. Final model selection remains open.
+
+- **Next step** — Confirm the local regression tests and push Module 6 to GitHub.
+- **Next module** — Module 7, model evaluation and optimization, awaits approval.
+- **Test set** — 183,841 windows reserved for final evaluation.
+- **Deployment** — The repository is public. The application has not been deployed.
+- **Live data** — Reliable access to current traffic observations remains unverified.
+
+## Project information
+
+| Item | Details |
+|---|---|
+| Project | Real-Time Traffic Congestion Prediction Using Deep Learning |
+| Repository | [HEMAVARDHAN-09/traffic-sense-ai](https://github.com/HEMAVARDHAN-09/traffic-sense-ai) |
+| Development environment | Windows, VS Code, PowerShell 5.1 |
+| Python | 3.11.18 in a project virtual environment |
+| Hardware | Intel Core i7-1255U, 15.68 GiB RAM, Intel Iris Xe |
+| Development budget | INR 0 |
+| Deployment budget | INR 0 |
+| Deployment goal | Publicly accessible application |
+
+## Module progress
 
 - [x] Module 0 - Architecture and planning
 - [x] Module 1 - Environment and Git setup
@@ -17,7 +33,7 @@
 - [x] Module 3 - Historical data collection
 - [x] Module 4 - Data preprocessing and analysis
 - [x] Module 5 - Machine learning baselines
-- [ ] Module 6 - Deep learning models
+- [x] Module 6 - Deep learning models
 - [ ] Module 7 - Model evaluation and optimization
 - [ ] Module 8 - PostgreSQL database
 - [ ] Module 9 - FastAPI backend
@@ -29,238 +45,216 @@
 - [ ] Module 15 - Public cloud deployment
 - [ ] Module 16 - GitHub documentation and resume
 
-## Module 1 Checklist
+## Module 1 — Environment and Git setup
 
-- [x] Hardware verification
-- [x] VS Code setup
-- [x] Python 3.11 installation
-- [x] Virtual environment creation
-- [x] Virtual environment activation
-- [x] Initial project directories
-- [x] Git initialization
-- [x] Git ignore configuration
-- [x] Environment verification script
-- [x] First Git commit
-- [x] Public GitHub repository
+- [x] Verify hardware and available disk space
+- [x] Configure VS Code and Python 3.11
+- [x] Create and activate the virtual environment
+- [x] Create project directories
+- [x] Initialize Git and configure ignored files
+- [x] Run the environment verification script
+- [x] Make the initial commit and push to the public GitHub repository
 
-## Module 2 Checklist
+## Module 2 — Traffic data source assessment
 
-- [x] NYC DOT API integration
-- [x] Dependency installation
-- [x] API client implementation
-- [x] Data validation implementation
-- [x] Initial automated tests passed
-- [x] Real traffic sample downloaded
-- [x] Data quality report generated
-- [x] Historical record count verified
-- [x] Monthly data availability investigated
-- [x] Sample observation interval verified
-- [x] Four-month road coverage investigated
-- [x] Initial road geometry analysis
-- [x] Alternative live feed tested
-- [x] GitHub source code commit
+- [x] Install dependencies and implement the NYC DOT API client
+- [x] Implement data validation and pass eight initial automated tests
+- [x] Download a real traffic sample and generate a quality report
+- [x] Check historical record counts and monthly availability
+- [x] Inspect observation intervals and four months of road coverage
+- [x] Review sample road geometry
+- [x] Test the alternative live feed connection
+- [x] Push the implementation and findings to GitHub
 
-## Module 3 Checklist
+The sample contained 1,000 observations. Of these, 424 passed the initial candidate checks across 53 road segments. No candidate road had an observation within 15 minutes of the check. The alternative feed connection failed during testing.
 
-- [x] PyArrow installation
-- [x] Historical downloader implementation
-- [x] Automatic road selection
-- [x] API pagination
-- [x] Automatic retry handling
-- [x] Interrupted download recovery
-- [x] Parquet compression
-- [x] SHA-256 integrity verification
-- [x] Pilot dataset download
-- [x] Pilot dataset verification
-- [x] Missing source date detection
-- [x] Missing source date handling
-- [x] Full historical dataset download
-- [x] Dataset coverage analysis
-- [x] Raw dataset Git exclusion
-- [x] Full dataset integrity verification
-- [x] Automated regression testing
+## Module 3 — Historical data collection
 
-## Historical Dataset Summary
+- [x] Install PyArrow and implement the historical downloader
+- [x] Automate road selection, pagination and retries
+- [x] Support interrupted downloads and SHA-256 integrity checks
+- [x] Download and verify the pilot dataset
+- [x] Detect and record confirmed source gaps
+- [x] Download, compress and verify the full historical dataset
+- [x] Analyze road coverage and exclude raw data from Git
+- [x] Test recovery and gap handling
+- [x] Push the downloader and gap handling changes to GitHub
 
-- Source: NYC DOT Traffic Speeds
-- Dataset ID: i4gi-tjb9
-- Start date: 2026-08-01
-- End date: 2026-11-30
-- Total observations: 1548732
-- Selected road segments: 45
-- Total calendar days: 122
-- Days containing observations: 121
-- Missing source dates: 2026-10-12
-- Repeated road timestamps: 0
-- Parquet files: 122
-- Dataset size: 22469000 bytes
-- Nominal sampling interval: 5 minutes
-- Storage format: Parquet
-- Compression: Zstandard
+### Historical dataset
 
-## Dataset Quality
+| Measure | Value |
+|---|---|
+| Source | NYC DOT Traffic Speeds |
+| Dataset ID | i4gi-tjb9 |
+| Period | 1 August through 30 November 2026 |
+| Total observations | 1,548,732 |
+| Road segments collected | 45 |
+| Calendar days | 122 |
+| Days with observations | 121 |
+| Confirmed source gap | 12 October 2026 |
+| Repeated road timestamps | 0 |
+| Nominal sampling interval | 5 minutes |
+| Storage | 122 Parquet files with Zstandard compression |
+| Total Parquet size | 22,469,000 bytes (21.43 MiB) |
 
-- Roads with at least 90% usable coverage: 38
-- Roads with less than 90% usable coverage: 7
-- Lowest usable coverage: 55.98%
-- Highest usable coverage: 97.70%
-- Road eligibility for modeling: Pending preprocessing
+### Road coverage
 
-## Planned Model Configuration
+- 38 roads had at least 90% nominal usable coverage.
+- 7 roads had less than 90% nominal usable coverage.
+- Coverage ranged from 55.98% to 97.70%.
+- Module 4 selected 36 roads using training data only. The coverage figures above describe the entire collection period.
 
-- Input history: 60 minutes
-- Sequence length: 12 observations
-- Forecast horizons: 15, 30 and 60 minutes
-- Prediction target: Traffic speed
-- Models: LSTM, GRU and TCN
-- Baselines: Persistence, Historical Average and Random Forest
+## Module 4 — Data preprocessing and analysis
 
-## Outstanding Data Verification
+- [x] Install NumPy, pandas and Matplotlib
+- [x] Check dataset integrity and filter invalid observations
+- [x] Align observations to five-minute intervals and handle gaps
+- [x] Analyze outliers and generate exploratory charts
+- [x] Split the dataset chronologically
+- [x] Use training data only for road selection and normalization
+- [x] Engineer features and generate forecast sequences
+- [x] Pass 24 automated tests at this stage
+- [x] Complete full preprocessing and push the implementation to GitHub
 
-- [ ] Confirm speed units across multiple roads
-- [ ] Confirm source timestamp timezone
-- [ ] Investigate missing observations
-- [ ] Establish reliable live traffic access
-- [ ] Verify historical and live data compatibility
+### Preprocessing results
 
-## Known Limitations
+| Measure | Value |
+|---|---:|
+| Original observations | 1,548,732 |
+| Rejected observations | 85,669 |
+| Extra observations consolidated within time bins | 5,547 |
+| Original roads | 45 |
+| Selected roads | 36 |
+| Input features per time step | 9 |
+| Input time steps | 12 |
+| Total windows | 1,169,783 |
+| Processed dataset size | 20.96 MiB |
 
-- Historical traffic data contains missing observations.
-- October 12, 2026 contains no source observations.
-- Some roads have insufficient usable coverage.
-- Raw speed is provisionally interpreted as mph.
-- Source timezone is provisionally interpreted
-  as America/New_York.
-- Live traffic availability remains unverified.
+### Chronological splits
 
-## Model Status
+| Split | First timestamp | Last timestamp | Windows |
+|---|---|---|---:|
+| Training | 2026-08-01 00:05 | 2026-10-25 00:00 | 814,458 |
+| Validation | 2026-10-25 00:05 | 2026-11-12 00:00 | 171,484 |
+| Reserved test | 2026-11-12 00:05 | 2026-12-01 00:00 | 183,841 |
 
-Machine learning baselines trained. Deep learning pending.
+### Forecast configuration
 
-## Dataset Status
+- Input history spans 60 minutes in 12 five-minute steps.
+- The target is traffic speed 15, 30 and 60 minutes ahead.
+- The nine features capture standardized speed, a fill indicator, cyclical hour and week features, weekend status, and the rolling 15-minute mean and standard deviation.
+- Z-score normalization uses a training mean of 40.17354089453527 and a training standard deviation of 17.972622873748094.
+- Speed and absolute error values use raw source units until the physical units are verified.
 
-Historical dataset collection completed.
-Data preprocessing completed.
+## Module 5 — Machine learning baselines
 
-## Deployment Status
+- [x] Install scikit-learn 1.8.0
+- [x] Implement persistence, historical average and random forest forecasts
+- [x] Run the pilot and full baseline experiments
+- [x] Evaluate MAE, RMSE, WAPE and R² at all three horizons
+- [x] Save model bundles and measure batch inference time
+- [x] Generate comparison reports and push the implementation to GitHub
 
-Not deployed.
+The random forest used 144,000 sampled training windows across 36 roads. Its 36 model bundles occupy 19.09 MiB. All 36 roads contributed validation windows. Random forest had the lowest MAE among the three baselines at every horizon.
 
-## Current Development Stage
+## Module 6 — Deep learning models
 
-Module 6 - Deep learning models pending approval.
+- [x] Implement LSTM, GRU and temporal convolutional network (TCN) models in NumPy
+- [x] Run pilot training and verify the pilot summary
+- [x] Train all three models for 12 epochs on the full run's 144,000-window sample
+- [x] Evaluate all three models on 171,484 validation windows
+- [x] Save three best-model files and three recovery checkpoints
+- [x] Restore all three checkpoints and reproduce the validation MAEs
+- [x] Generate learning curves, training history and road-level reports
+- [ ] Confirm the final local regression test results
+- [ ] Confirm the Module 6 Git commit and push
 
-## Module 4 Checklist
+### Training configuration
 
-- [x] NumPy installation
-- [x] Pandas installation
-- [x] Matplotlib installation
-- [x] Full dataset integrity checks
-- [x] Invalid observation filtering
-- [x] Missing interval handling
-- [x] Five-minute interval alignment
-- [x] Outlier analysis
-- [x] Training-only road selection
-- [x] Chronological dataset splitting
-- [x] Feature engineering
-- [x] Training-only normalization
-- [x] Sequence generation
-- [x] Analytical graph generation
-- [x] 24 automated tests passed
-- [x] Full dataset preprocessing
-- [x] GitHub implementation commit
+| Setting | Value |
+|---|---|
+| Hardware | CPU |
+| Architecture | One shared model per architecture with learned road embeddings |
+| Available training windows | 814,458 |
+| Sample per model | 144,000 windows, using the same sampling scheme as random forest |
+| Optimizer | Adam |
+| Training loss | Smooth L1 on standardized speeds |
+| Batch size | 512 |
+| Epoch limit | 12 |
+| Early stopping patience | 3 epochs |
+| Checkpoint selection | Lowest average validation MAE |
 
-## Preprocessing Results
+### Neural model results
 
-- Original observations: 1548732
-- Rejected observations: 85669
-- Additional observations consolidated: 5547
-- Original roads: 45
-- Selected roads: 36
-- Input features: 9
-- Input sequence length: 12
-- Prediction horizons: 15, 30 and 60 minutes
-- Training sequences: 814458
-- Validation sequences: 171484
-- Testing sequences: 183841
-- Total sequences: 1169783
-- Processed dataset size: 20.96 MiB
+| Model | Epoch 1 MAE | Best epoch | Best MAE | Model bytes | Batch µs per window |
+|---|---:|---:|---:|---:|---:|
+| LSTM | 3.73982 | 10 | 3.42196 | 23,564 | 10.89 |
+| GRU | 3.77469 | 12 | 3.42425 | 20,798 | 8.44 |
+| TCN | 3.72103 | 12 | 3.42970 | 25,832 | 3.62 |
 
-## Normalization Parameters
+Timing comes from the second local run after checkpoint restoration. It measures batched prediction only. API, database and network latency remain unmeasured.
 
-- Training mean: 40.17354089453527
-- Training standard deviation: 17.972622873748094
-- Speed unit: Raw speed
-- Normalization method: Z-score
+## Validation comparison
 
-## Model Development Status
+All six models used the same 171,484 validation windows. Average MAE gives equal weight to the three forecast horizons. Lower values indicate smaller average absolute errors.
 
-Dataset preprocessing completed.
-Baseline model training and validation completed.
-Deep learning model training pending.
-Final model evaluation pending.
+| Model | 15 min MAE | 30 min MAE | 60 min MAE | Average MAE |
+|---|---:|---:|---:|---:|
+| LSTM | 2.7828 | **3.3989** | **4.0842** | **3.4220** |
+| GRU | **2.7791** | 3.4065 | 4.0871 | 3.4242 |
+| TCN | 2.7807 | 3.4006 | 4.1078 | 3.4297 |
+| Random forest | 2.7857 | 3.4339 | 4.1161 | 3.4452 |
+| Persistence | 3.0682 | 3.9394 | 5.1791 | 4.0622 |
+| Historical average | 4.9426 | 4.9433 | 4.9485 | 4.9448 |
 
+### Detailed validation metrics
 
-## Module 5 Checklist
+| Model | Horizon | RMSE | WAPE | R² |
+|---|---:|---:|---:|---:|
+| Random forest | 15 min | 4.7620 | 6.73% | 0.9287 |
+| Random forest | 30 min | 5.7922 | 8.29% | 0.8946 |
+| Random forest | 60 min | 6.7597 | 9.95% | 0.8567 |
+| LSTM | 15 min | 4.9535 | 6.72% | 0.9228 |
+| LSTM | 30 min | 5.9953 | 8.21% | 0.8871 |
+| LSTM | 60 min | 7.0789 | 9.87% | 0.8429 |
+| GRU | 15 min | 4.9235 | 6.71% | 0.9237 |
+| GRU | 30 min | 5.9741 | 8.23% | 0.8879 |
+| GRU | 60 min | 7.0715 | 9.88% | 0.8432 |
+| TCN | 15 min | 4.9132 | 6.72% | 0.9241 |
+| TCN | 30 min | 5.9743 | 8.21% | 0.8879 |
+| TCN | 60 min | 7.0596 | 9.93% | 0.8437 |
 
-- [x] Scikit-learn installation
-- [x] Persistence baseline implementation
-- [x] Historical Average implementation
-- [x] Random Forest implementation
-- [x] Pilot model training
-- [x] Full baseline training
-- [x] Multi-horizon validation
-- [x] MAE evaluation
-- [x] RMSE evaluation
-- [x] WAPE evaluation
-- [x] R2 evaluation
-- [x] Model serialization
-- [x] Batch inference timing
-- [x] Model comparison report generation
+### Interpretation
 
-## Module 5 Training Summary
+LSTM reduced average validation MAE by about 0.67% relative to random forest. Random forest achieved lower RMSE and higher R² at all horizons. TCN was the fastest neural model in the local batch benchmark. These tradeoffs warrant further evaluation before production selection.
 
-- Available training sequences: 814458
-- Random Forest sampled sequences: 144000
-- Validation sequences: 171484
-- Reserved test sequences: 183841
-- Road segments: 36
-- Saved model bundles: 36
-- Model storage: 19.09 MiB
-- Scikit-learn version: 1.8.0
-- Evaluation split: Validation
-- Speed measurement: Raw speed units
+### Local output locations
 
-## Baseline Model Comparison
+- Processed datasets — data/processed/v1/full/
+- Baseline model bundles — artifacts/models/module5/full/
+- Baseline reports — reports/evaluation/module5/full/
+- Neural models and checkpoints — artifacts/models/module6/full/
+- Neural reports — reports/evaluation/module6/full/
+- Learning curves — reports/evaluation/module6/full/learning.png
 
-| Model | Average MAE |
-|-------|-------------|
-| Historical Average | 4.9448 |
-| Persistence | 4.0622 |
-| Random Forest | 3.4452 |
+## Outstanding data verification and limitations
 
-## Random Forest Validation Results
+- [ ] Confirm physical speed units across multiple roads.
+- [ ] Confirm the source timezone. America/New_York remains a working assumption.
+- [ ] Investigate remaining missing intervals and their impact on forecasts.
+- [ ] Establish reliable live traffic access and detect stale observations.
+- [ ] Verify that live features and historical training inputs are compatible.
+- [ ] Define and validate how forecast speeds translate into congestion levels.
 
-| Horizon | MAE | RMSE | WAPE | R2 |
-|---------|-----|------|------|----|
-| 15 minutes | 2.7857 | 4.7620 | 6.73% | 0.9287 |
-| 30 minutes | 3.4339 | 5.7922 | 8.29% | 0.8946 |
-| 60 minutes | 4.1161 | 6.7597 | 9.95% | 0.8567 |
+## Module 7 — Pending evaluation and optimization
 
-## Current Best Baseline
+- [ ] Review learning curves and road-level errors.
+- [ ] Compare candidate settings using training and validation data only.
+- [ ] Review larger errors as well as average error at each horizon.
+- [ ] Freeze the model choice, preprocessing and evaluation criteria before test scoring.
+- [ ] Evaluate the frozen configuration on the 183,841 held-out test windows.
+- [ ] Document final results and export the selected model.
 
-Random Forest achieved the lowest validation MAE across
-all three forecasting horizons.
+## Deployment status
 
-- MAE reduction against Persistence: 15.19%
-- MAE reduction against Historical Average: 30.33%
-
-## Remaining Evaluation
-
-- [ ] LSTM training
-- [ ] GRU training
-- [ ] TCN training
-- [ ] Deep learning model comparison
-- [ ] Final held-out test evaluation
-- [ ] Production model selection
-
+Public application deployment is pending. The remaining work includes the database, backend, live prediction pipeline, frontend, map, analytics, integration testing and public hosting within the INR 0 budget.
