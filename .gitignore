@@ -66,3 +66,12 @@ artifacts/models/module6/
 # Module 7 generated files
 reports/evaluation/module7/pilot/
 artifacts/models/module7/
+
+# Database credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.sqlite3

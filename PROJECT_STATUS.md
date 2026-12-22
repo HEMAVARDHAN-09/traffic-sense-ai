@@ -4,10 +4,9 @@ Updated 22 December 2026
 
 ## Current status
 
-Module 7 evaluation is complete. The frozen ensemble achieved the lowest test MAE at all three horizons. All 183,841 expected windows were evaluated across 35 of 36 modeled roads.
+Module 8 database integration is complete. The project owner confirmed the expected Neon table and record counts. The frozen ensemble achieved an average held-out MAE of 3.7623 across 183,841 windows on 35 roads.
 
-- **Next step** — Identify the road without test coverage and publish Module 7 code and reports.
-- **Next module** — Module 8, PostgreSQL database integration, awaits approval.
+- **Next module** — Module 9, FastAPI backend, awaits approval.
 - **Deployment** — The repository is public. The application has not been deployed.
 - **Live data** — Reliable access to current traffic observations remains unverified.
 
@@ -34,7 +33,7 @@ Module 7 evaluation is complete. The frozen ensemble achieved the lowest test MA
 - [x] Module 5 - Machine learning baselines
 - [x] Module 6 - Deep learning models
 - [x] Module 7 - Model evaluation and optimization
-- [ ] Module 8 - PostgreSQL database
+- [x] Module 8 - PostgreSQL database
 - [ ] Module 9 - FastAPI backend
 - [ ] Module 10 - Real-time prediction pipeline
 - [ ] Module 11 - React frontend
@@ -253,7 +252,9 @@ LSTM reduced average validation MAE by about 0.67% relative to random forest. Ra
 - [x] Export and freeze the validation winner before test scoring
 - [x] Verify matching dataset metadata and model manifest fingerprints
 - [x] Evaluate all 183,841 test windows and generate road-level reports and plots
-- [ ] Identify the road without eligible test windows and investigate coverage
+- [x] Publish Module 7 code and reports in commit f3e2a3b
+- [x] Identify road 4456511 as the road without eligible test windows
+- [ ] Investigate why road 4456511 had no eligible test windows
 
 ### Frozen ensemble
 
@@ -281,7 +282,7 @@ The ensemble reduced test MAE by 9.25% relative to persistence and 0.61% relativ
 
 ### Limits and follow-up
 
-- Only 35 roads contributed test windows. One modeled road has no held-out performance estimate.
+- Only 35 roads contributed test windows. Road 4456511 has no held-out performance estimate.
 - At 60 minutes, road 4616229 had MAE 10.8049. Road 4616319 had MAE 8.5826 and R² of -0.0033. Review these roads before relying on longer forecasts.
 - Speed bands use each road's 85th percentile observed training speed as a reference. Slow is below 50%, reduced is 50% to below 80%, and normal is at least 80% of that reference. Agreement compares predicted and observed speed bands averaged equally across roads. Independent congestion labels remain unverified.
 - Retain the frozen result for reporting. Use a fresh evaluation period for future tuning.
@@ -294,6 +295,35 @@ The ensemble reduced test MAE by 9.25% relative to persistence and 0.61% relativ
 - Model manifest SHA-256 — 824c1be15ee830a96c939ffe324bf31aa3a1681ddbb39c8dbf36525f377eb66b
 - Dataset metadata SHA-256 — 6809179ba80b72b04ce0748bb4c6ce0d56737181b7bd96f299a12df150c6244f
 
+## Module 8 — PostgreSQL database
+
+- [x] Implement versioned migrations, indexes, foreign keys and transactional imports
+- [x] Pass 48 local automated tests and run pilot and full offline imports
+- [x] Configure Neon PostgreSQL with direct connections and full TLS verification using Certifi
+- [x] Verify the cloud import in a transaction and roll it back
+- [x] Confirm the seven tables and expected application row counts in Neon SQL Editor
+
+### Cloud data
+
+The production branch uses database neondb and schema traffic_sense. The project owner confirmed 259 application rows across six tables. The seventh table, schema_versions, tracks migrations separately.
+
+| Table | Rows | Contents |
+|---|---:|---|
+| roads | 36 | Road names, boroughs and GeoJSON geometry |
+| model_runs | 1 | Frozen ensemble configuration |
+| model_roads | 36 | Training reference speeds and test coverage |
+| evaluations | 42 | Seven models across three horizons and two splits |
+| observations | 36 | One historical validation observation per road |
+| predictions | 108 | Three historical forecasts per road |
+
+All imported observations and predictions are historical replay examples. Keep them labeled as replay when exposing them through the API. Road 4456511 has a replay example but no held-out performance estimate. The full historical Parquet archive stays local.
+
+### Follow-up
+
+- [ ] Verify the local test suite after installing the TLS patch.
+- [ ] Create a restricted database role for the API before public deployment.
+- [ ] Define retention and check actual storage and compute usage before live ingestion.
+
 ## Deployment status
 
-Public application deployment is pending. The remaining work includes the database, backend, live prediction pipeline, frontend, map, analytics, integration testing and public hosting within the INR 0 budget.
+The PostgreSQL database is hosted on Neon. Public application deployment remains pending. Remaining work includes the API, live prediction pipeline, frontend, map, analytics, integration testing and public hosting within the INR 0 budget.
