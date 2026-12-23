@@ -1,0 +1,27 @@
+{
+  "name": "trafficsense-dashboard",
+  "private": true,
+  "version": "0.11.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/data.test.mjs",
+    "verify": "node --experimental-strip-types tests/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5",
+    "lucide-react": "^0.544.0",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "tailwindcss": "4",
+    "typescript": "5.9",
+    "vite": "7"
+  }
+}

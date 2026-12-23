@@ -1,4 +1,4 @@
-# TrafficSense AI — Development Progress
+﻿# TrafficSense AI â€” Development Progress
 
 Updated 23 December 2026
 
@@ -6,9 +6,9 @@ Updated 23 December 2026
 
 The local FastAPI backend serves historical forecasts from Neon. It returned 36 roads, 108 forecasts and 42 evaluation metrics. The selected model's held-out results match Module 7 across all three horizons.
 
-- **Current module** — Module 10 is in progress. Scheduling and fallback are verified. Fresh live ingestion and Neon persistence remain unverified.
-- **Deployment** — The repository is public. The application has not been deployed.
-- **Live data** — Reliable access to current traffic observations remains unverified.
+- **Current module** â€” Module 10 is in progress. Scheduling and fallback are verified. Fresh live ingestion and Neon persistence remain unverified.
+- **Deployment** â€” The repository is public. The application has not been deployed.
+- **Live data** â€” Reliable access to current traffic observations remains unverified.
 
 ## Project information
 
@@ -36,14 +36,14 @@ The local FastAPI backend serves historical forecasts from Neon. It returned 36 
 - [x] Module 8 - PostgreSQL database
 - [x] Module 9 - FastAPI backend
 - [ ] Module 10 - Real-time prediction pipeline
-- [ ] Module 11 - React frontend
+- [x] Module 11 - React frontend
 - [ ] Module 12 - Interactive traffic map
 - [ ] Module 13 - Analytics and model dashboard
 - [ ] Module 14 - Integration and testing
 - [ ] Module 15 - Public cloud deployment
 - [ ] Module 16 - GitHub documentation and resume
 
-## Module 1 — Environment and Git setup
+## Module 1 â€” Environment and Git setup
 
 - [x] Verify hardware and available disk space
 - [x] Configure VS Code and Python 3.11
@@ -53,7 +53,7 @@ The local FastAPI backend serves historical forecasts from Neon. It returned 36 
 - [x] Run the environment verification script
 - [x] Make the initial commit and push to the public GitHub repository
 
-## Module 2 — Traffic data source assessment
+## Module 2 â€” Traffic data source assessment
 
 - [x] Install dependencies and implement the NYC DOT API client
 - [x] Implement data validation and pass eight initial automated tests
@@ -66,7 +66,7 @@ The local FastAPI backend serves historical forecasts from Neon. It returned 36 
 
 The sample contained 1,000 observations. Of these, 424 passed the initial candidate checks across 53 road segments. No candidate road had an observation within 15 minutes of the check. The alternative feed connection failed during testing.
 
-## Module 3 — Historical data collection
+## Module 3 â€” Historical data collection
 
 - [x] Install PyArrow and implement the historical downloader
 - [x] Automate road selection, pagination and retries
@@ -102,7 +102,7 @@ The sample contained 1,000 observations. Of these, 424 passed the initial candid
 - Coverage ranged from 55.98% to 97.70%.
 - Module 4 selected 36 roads using training data only. The coverage figures above describe the entire collection period.
 
-## Module 4 — Data preprocessing and analysis
+## Module 4 â€” Data preprocessing and analysis
 
 - [x] Install NumPy, pandas and Matplotlib
 - [x] Check dataset integrity and filter invalid observations
@@ -144,18 +144,18 @@ The sample contained 1,000 observations. Of these, 424 passed the initial candid
 - Z-score normalization uses a training mean of 40.17354089453527 and a training standard deviation of 17.972622873748094.
 - Speed and absolute error values use raw source units until the physical units are verified.
 
-## Module 5 — Machine learning baselines
+## Module 5 â€” Machine learning baselines
 
 - [x] Install scikit-learn 1.8.0
 - [x] Implement persistence, historical average and random forest forecasts
 - [x] Run the pilot and full baseline experiments
-- [x] Evaluate MAE, RMSE, WAPE and R² at all three horizons
+- [x] Evaluate MAE, RMSE, WAPE and RÂ² at all three horizons
 - [x] Save model bundles and measure batch inference time
 - [x] Generate comparison reports and push the implementation to GitHub
 
 The random forest used 144,000 sampled training windows across 36 roads. Its 36 model bundles occupy 19.09 MiB. All 36 roads contributed validation windows. Random forest had the lowest MAE among the three baselines at every horizon.
 
-## Module 6 — Deep learning models
+## Module 6 â€” Deep learning models
 
 - [x] Implement LSTM, GRU and temporal convolutional network (TCN) models in NumPy
 - [x] Run pilot training and verify the pilot summary
@@ -184,7 +184,7 @@ The random forest used 144,000 sampled training windows across 36 roads. Its 36 
 
 ### Neural model results
 
-| Model | Epoch 1 MAE | Best epoch | Best MAE | Model bytes | Batch µs per window |
+| Model | Epoch 1 MAE | Best epoch | Best MAE | Model bytes | Batch Âµs per window |
 |---|---:|---:|---:|---:|---:|
 | LSTM | 3.73982 | 10 | 3.42196 | 23,564 | 10.89 |
 | GRU | 3.77469 | 12 | 3.42425 | 20,798 | 8.44 |
@@ -207,7 +207,7 @@ All six models used the same 171,484 validation windows. Average MAE gives equal
 
 ### Detailed validation metrics
 
-| Model | Horizon | RMSE | WAPE | R² |
+| Model | Horizon | RMSE | WAPE | RÂ² |
 |---|---:|---:|---:|---:|
 | Random forest | 15 min | 4.7620 | 6.73% | 0.9287 |
 | Random forest | 30 min | 5.7922 | 8.29% | 0.8946 |
@@ -224,16 +224,16 @@ All six models used the same 171,484 validation windows. Average MAE gives equal
 
 ### Interpretation
 
-LSTM reduced average validation MAE by about 0.67% relative to random forest. Random forest achieved lower RMSE and higher R² at all horizons. TCN was the fastest neural model in the local batch benchmark. Module 7 evaluates combining models.
+LSTM reduced average validation MAE by about 0.67% relative to random forest. Random forest achieved lower RMSE and higher RÂ² at all horizons. TCN was the fastest neural model in the local batch benchmark. Module 7 evaluates combining models.
 
 ### Local output locations
 
-- Processed datasets — data/processed/v1/full/
-- Baseline model bundles — artifacts/models/module5/full/
-- Baseline reports — reports/evaluation/module5/full/
-- Neural models and checkpoints — artifacts/models/module6/full/
-- Neural reports — reports/evaluation/module6/full/
-- Learning curves — reports/evaluation/module6/full/learning.png
+- Processed datasets â€” data/processed/v1/full/
+- Baseline model bundles â€” artifacts/models/module5/full/
+- Baseline reports â€” reports/evaluation/module5/full/
+- Neural models and checkpoints â€” artifacts/models/module6/full/
+- Neural reports â€” reports/evaluation/module6/full/
+- Learning curves â€” reports/evaluation/module6/full/learning.png
 
 ## Outstanding data verification and limitations
 
@@ -244,7 +244,7 @@ LSTM reduced average validation MAE by about 0.67% relative to random forest. Ra
 - [ ] Verify that live features and historical training inputs are compatible.
 - [ ] Define and validate how forecast speeds translate into congestion levels.
 
-## Module 7 — Model evaluation and optimization
+## Module 7 â€” Model evaluation and optimization
 
 - [x] Pass 41 local tests and the dependency check
 - [x] Compare 35 weight combinations on 171,484 validation windows across 36 roads
@@ -272,7 +272,7 @@ Random forest, LSTM, GRU and TCN each contribute 25%. The 19.165 MiB export incl
 | Persistence | 4.1458 |
 | Historical average | 6.2608 |
 
-| Horizon | MAE | RMSE | WAPE | R² | Mean road-level proxy agreement |
+| Horizon | MAE | RMSE | WAPE | RÂ² | Mean road-level proxy agreement |
 |---|---:|---:|---:|---:|---:|
 | 15 min | 2.9907 | 5.0460 | 7.33% | 0.9196 | 86.84% |
 | 30 min | 3.7119 | 6.1855 | 9.10% | 0.8793 | 83.24% |
@@ -283,19 +283,19 @@ The ensemble reduced test MAE by 9.25% relative to persistence and 0.61% relativ
 ### Limits and follow-up
 
 - Only 35 roads contributed test windows. Road 4456511 has no held-out performance estimate.
-- At 60 minutes, road 4616229 had MAE 10.8049. Road 4616319 had MAE 8.5826 and R² of -0.0033. Review these roads before relying on longer forecasts.
+- At 60 minutes, road 4616229 had MAE 10.8049. Road 4616319 had MAE 8.5826 and RÂ² of -0.0033. Review these roads before relying on longer forecasts.
 - Speed bands use each road's 85th percentile observed training speed as a reference. Slow is below 50%, reduced is 50% to below 80%, and normal is at least 80% of that reference. Agreement compares predicted and observed speed bands averaged equally across roads. Independent congestion labels remain unverified.
 - Retain the frozen result for reporting. Use a fresh evaluation period for future tuning.
 
 ### Reproducibility
 
-- Local export — artifacts/models/module7/full/
-- Validation reports — reports/evaluation/module7/full/validation/
-- Test reports — reports/evaluation/module7/full/test/
-- Model manifest SHA-256 — 824c1be15ee830a96c939ffe324bf31aa3a1681ddbb39c8dbf36525f377eb66b
-- Dataset metadata SHA-256 — 6809179ba80b72b04ce0748bb4c6ce0d56737181b7bd96f299a12df150c6244f
+- Local export â€” artifacts/models/module7/full/
+- Validation reports â€” reports/evaluation/module7/full/validation/
+- Test reports â€” reports/evaluation/module7/full/test/
+- Model manifest SHA-256 â€” 824c1be15ee830a96c939ffe324bf31aa3a1681ddbb39c8dbf36525f377eb66b
+- Dataset metadata SHA-256 â€” 6809179ba80b72b04ce0748bb4c6ce0d56737181b7bd96f299a12df150c6244f
 
-## Module 8 — PostgreSQL database
+## Module 8 â€” PostgreSQL database
 
 - [x] Implement versioned migrations, indexes, foreign keys and transactional imports
 - [x] Pass 48 local automated tests and run pilot and full offline imports
@@ -324,7 +324,7 @@ All imported observations and predictions are historical replay examples. Keep t
 - [x] Create and verify the restricted traffic_api reader in Module 9.
 - [ ] Define retention and check actual storage and compute usage before live ingestion.
 
-## Module 9 — FastAPI backend
+## Module 9 â€” FastAPI backend
 
 - [x] Implement eight GET endpoints with request validation, typed responses and interactive documentation
 - [x] Verify the read-only traffic_api login against Neon and store the reader credential using Windows DPAPI
@@ -364,7 +364,7 @@ The server loaded the snapshot at 2026-12-23 04:36:27 UTC. It reads PostgreSQL o
 
 Road 4616197 returned forecasts of 54.74, 54.57 and 54.73 raw speed units from the 2026-11-11 23:00 source-local observation. All three were in the normal band. The 60-minute forecast correctly crosses midnight. Road 4456511 remains flagged without held-out test coverage. The analytics reflect historical examples whose observation times may differ across roads.
 
-## Module 10 — Traffic polling and fallback
+## Module 10 â€” Traffic polling and fallback
 
 Module 9 was pushed in commit d79915c. The upgraded API uses the following local entry point.
 
@@ -391,4 +391,35 @@ The worker and API share a local runtime file. The worker must be running to ref
 
 ## Deployment status
 
-Neon hosts PostgreSQL. The API runs locally. Public deployment, live ingestion, the React frontend, maps, dashboard and end-to-end verification remain pending under the INR 0 budget.
+Neon hosts PostgreSQL. The API runs locally. The React frontend is implemented and locally verified. Public deployment, live ingestion, maps, advanced analytics and end-to-end verification remain pending under the INR 0 budget.
+
+## Module 11 — React Frontend Dashboard
+
+- [x] Implement React and TypeScript frontend.
+- [x] Implement responsive dashboard and theme switching.
+- [x] Integrate Module 10 FastAPI endpoints.
+- [x] Implement forecast horizon selection.
+- [x] Implement road search and filtering.
+- [x] Implement forecast charts and saved roads.
+- [x] Implement historical replay indicators.
+- [x] Pass all 12 frontend automated tests.
+- [x] Complete production build.
+- [x] Verify full API integration.
+- [x] Complete manual dashboard testing.
+
+### Verified results
+
+- Monitored roads: 36
+- Total forecasts: 108
+- Forecast horizons: 15, 30 and 60 minutes
+- Frontend tests: 12 passed, 0 failed
+- npm audit: 0 reported vulnerabilities
+- Production JavaScript: 240.07 kB
+- Gzipped JavaScript: 76.00 kB
+
+Historical replay is working correctly.
+Live traffic verification and physical speed units remain pending.
+
+Next module: Module 12 - Interactive Geospatial Traffic Map.
+
+

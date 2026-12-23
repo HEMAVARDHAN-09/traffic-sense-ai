@@ -1,0 +1,96 @@
+[
+  {
+    "run_id": "45202bbb4d30535506827391595af0c6091c73324f83c43a046b80eaf0d0b590",
+    "speed_unit": "raw speed",
+    "loaded_at": "2026-12-23T07:17:03.739074Z",
+    "source": "replay",
+    "clock": "source_local",
+    "live": false,
+    "items": [
+      {
+        "road_id": "4456496",
+        "name": "BWB S Toll Plaza - Queens Anchorage",
+        "borough": "Bronx",
+        "test_windows": 121,
+        "has_test_coverage": true,
+        "reference_speed": 50.329999817331505
+      },
+      {
+        "road_id": "4456511",
+        "name": "QMT E Manhattan Side - Toll Plaza",
+        "borough": "Manhattan",
+        "test_windows": 121,
+        "has_test_coverage": true,
+        "reference_speed": 36.02999999725664
+      }
+    ]
+  },
+  {
+    "source": "replay",
+    "live": false,
+    "feed_status": "unavailable",
+    "checked_at": null,
+    "served_at": "2026-12-23T07:17:04.487823+00:00",
+    "run_id": "45202bbb4d30535506827391595af0c6091c73324f83c43a046b80eaf0d0b590",
+    "clock": "source_local",
+    "speed_unit": "raw speed",
+    "timezone_assumption": "America/New_York",
+    "road_count": 2,
+    "items": [
+      {
+        "road_id": "4456496",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T11:15:00",
+        "minutes": 15,
+        "observed_speed": 44.1099998276346,
+        "predicted_speed": 40.425565699431665,
+        "speed_band": "normal"
+      },
+      {
+        "road_id": "4456496",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T11:30:00",
+        "minutes": 30,
+        "observed_speed": 44.1099998276346,
+        "predicted_speed": 38.9113754794797,
+        "speed_band": "reduced"
+      },
+      {
+        "road_id": "4456496",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T12:00:00",
+        "minutes": 60,
+        "observed_speed": 44.1099998276346,
+        "predicted_speed": 39.139844836533534,
+        "speed_band": "reduced"
+      },
+      {
+        "road_id": "4456511",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T11:15:00",
+        "minutes": 15,
+        "observed_speed": 35.40999999899931,
+        "predicted_speed": 32.03679399078247,
+        "speed_band": "normal"
+      },
+      {
+        "road_id": "4456511",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T11:30:00",
+        "minutes": 30,
+        "observed_speed": 35.40999999899931,
+        "predicted_speed": 32.142296861775264,
+        "speed_band": "normal"
+      },
+      {
+        "road_id": "4456511",
+        "origin": "2026-08-02T11:00:00",
+        "target_time": "2026-08-02T12:00:00",
+        "minutes": 60,
+        "observed_speed": 35.40999999899931,
+        "predicted_speed": 32.395860213517565,
+        "speed_band": "normal"
+      }
+    ]
+  }
+]
