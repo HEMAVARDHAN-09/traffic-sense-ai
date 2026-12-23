@@ -1,12 +1,12 @@
 # TrafficSense AI — Development Progress
 
-Updated 22 December 2026
+Updated 23 December 2026
 
 ## Current status
 
-Module 8 database integration is complete. The project owner confirmed the expected Neon table and record counts. The frozen ensemble achieved an average held-out MAE of 3.7623 across 183,841 windows on 35 roads.
+The local FastAPI backend serves historical forecasts from Neon. It returned 36 roads, 108 forecasts and 42 evaluation metrics. The selected model's held-out results match Module 7 across all three horizons.
 
-- **Next module** — Module 9, FastAPI backend, awaits approval.
+- **Next module** — Module 10, real-time prediction pipeline, awaits approval.
 - **Deployment** — The repository is public. The application has not been deployed.
 - **Live data** — Reliable access to current traffic observations remains unverified.
 
@@ -34,7 +34,7 @@ Module 8 database integration is complete. The project owner confirmed the expec
 - [x] Module 6 - Deep learning models
 - [x] Module 7 - Model evaluation and optimization
 - [x] Module 8 - PostgreSQL database
-- [ ] Module 9 - FastAPI backend
+- [x] Module 9 - FastAPI backend
 - [ ] Module 10 - Real-time prediction pipeline
 - [ ] Module 11 - React frontend
 - [ ] Module 12 - Interactive traffic map
@@ -320,10 +320,50 @@ All imported observations and predictions are historical replay examples. Keep t
 
 ### Follow-up
 
-- [ ] Verify the local test suite after installing the TLS patch.
-- [ ] Create a restricted database role for the API before public deployment.
+- [x] Pass 49 local tests after installing the TLS patch and push Module 8 in commit 059ac3d.
+- [x] Create and verify the restricted traffic_api reader in Module 9.
 - [ ] Define retention and check actual storage and compute usage before live ingestion.
+
+## Module 9 — FastAPI backend
+
+- [x] Implement eight GET endpoints with request validation, typed responses and interactive documentation
+- [x] Verify the read-only traffic_api login against Neon and store the reader credential using Windows DPAPI
+- [x] Pass 64 local automated tests, including recovery from reader setup failures
+- [x] Pass the integration check against the Module 7 report and Neon data
+- [x] Run Uvicorn locally and check health, readiness, analytics, road-specific forecasts and model performance over HTTP
+
+### HTTP interface
+
+| GET route | Purpose |
+|---|---|
+| /health | Process health |
+| /ready | Snapshot availability and record counts |
+| /roads | Road geometry and held-out coverage |
+| /roads/{road_id} | One road |
+| /predictions | Historical replay forecasts with optional minutes filter |
+| /predictions/{road_id} | Forecasts for one road |
+| /analytics | Road coverage and speed-band counts |
+| /models/performance | Validation or test metrics by model and horizon |
+
+Swagger UI is at /docs and the OpenAPI schema is at /openapi.json. Start from the repository root with the virtual environment active.
+
+```powershell
+python -m backend.api.smoke
+python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+### Verified replay snapshot
+
+The server loaded the snapshot at 2026-12-23 04:36:27 UTC. It reads PostgreSQL once at startup. A ready response confirms snapshot availability. Restart the server after importing new replay data.
+
+| Minutes ahead | Normal | Reduced | Slow |
+|---|---:|---:|---:|
+| 15 | 31 | 5 | 0 |
+| 30 | 30 | 6 | 0 |
+| 60 | 29 | 7 | 0 |
+
+Road 4616197 returned forecasts of 54.74, 54.57 and 54.73 raw speed units from the 2026-11-11 23:00 source-local observation. All three were in the normal band. The 60-minute forecast correctly crosses midnight. Road 4456511 remains flagged without held-out test coverage. The analytics reflect historical examples whose observation times may differ across roads.
 
 ## Deployment status
 
-The PostgreSQL database is hosted on Neon. Public application deployment remains pending. Remaining work includes the API, live prediction pipeline, frontend, map, analytics, integration testing and public hosting within the INR 0 budget.
+Neon hosts PostgreSQL. The API runs locally. Public deployment, live ingestion, the React frontend, maps, dashboard and end-to-end verification remain pending under the INR 0 budget.
