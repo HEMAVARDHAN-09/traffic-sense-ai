@@ -6,7 +6,7 @@ Updated 23 December 2026
 
 The local FastAPI backend serves historical forecasts from Neon. It returned 36 roads, 108 forecasts and 42 evaluation metrics. The selected model's held-out results match Module 7 across all three horizons.
 
-- **Next module** — Module 10, real-time prediction pipeline, awaits approval.
+- **Current module** — Module 10 is in progress. Scheduling and fallback are verified. Fresh live ingestion and Neon persistence remain unverified.
 - **Deployment** — The repository is public. The application has not been deployed.
 - **Live data** — Reliable access to current traffic observations remains unverified.
 
@@ -363,6 +363,31 @@ The server loaded the snapshot at 2026-12-23 04:36:27 UTC. It reads PostgreSQL o
 | 60 | 29 | 7 | 0 |
 
 Road 4616197 returned forecasts of 54.74, 54.57 and 54.73 raw speed units from the 2026-11-11 23:00 source-local observation. All three were in the normal band. The 60-minute forecast correctly crosses midnight. Road 4456511 remains flagged without held-out test coverage. The analytics reflect historical examples whose observation times may differ across roads.
+
+## Module 10 — Traffic polling and fallback
+
+Module 9 was pushed in commit d79915c. The upgraded API uses the following local entry point.
+
+```powershell
+python -m uvicorn backend.api.current:app --host 127.0.0.1 --port 8001
+```
+
+- [x] Pass 74 automated tests and reproduce 108 historical forecasts across 36 roads
+- [x] Verify two polling cycles five minutes apart and retries after 2, 4 and 8 seconds
+- [x] Confirm that stale and unavailable responses skip database writes
+- [x] Verify replay fallback on /traffic with 36 forecasts per horizon
+- [x] Confirm traffic_ingest login and SELECT, INSERT and DELETE grants on the two live views
+- [x] Confirm both views are updatable with CASCADED checks
+- [x] Confirm 108 replay predictions and zero live observations or predictions in Neon
+- [ ] Confirm source timezone, speed units and a fresh source for the modeled road segments
+- [ ] Verify live inference with current data and check persisted rows independently in Neon
+- [ ] Confirm expiry, retry safety and retention under repeated live writes
+
+### Source assessment on 23 December 2026
+
+The latest [DOT Traffic Speeds](https://data.cityofnewyork.us/resource/i4gi-tjb9.json) timestamp returned was 11 December 2026 at 13:13:17 on the source clock. The alternate DOT text feed returned HTTP 503 during a separate check. The [2026 E-ZPass readers dataset](https://data.cityofnewyork.us/resource/6a2s-2t65.json) returned a latest timestamp of 21 December 2026 at 23:59:27. None of the 36 model road IDs matched its sid field directly. Its schema reports median speed in feet per second and uses different aggregation intervals. No alternate feed was enabled.
+
+The worker and API share a local runtime file. The worker must be running to refresh it. The API falls back to historical data when the file or observations expire. Keep the replay label visible and check the live field before calling data current. The 48-hour live cleanup runs only on subsequent successful writes.
 
 ## Deployment status
 

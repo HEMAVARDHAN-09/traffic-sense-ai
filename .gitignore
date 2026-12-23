@@ -75,3 +75,6 @@ artifacts/models/module7/
 *.key
 *.sqlite
 *.sqlite3
+
+# Module 10 runtime traffic snapshots
+artifacts/runtime/
